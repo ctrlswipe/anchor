@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Anchor Fish & Chips | Laurence Harbor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      const orderLink = "https://www.doordash.com/store/the-anchor-fish-and-chips-south-amboy-26204754/28762349/?event_type=autocomplete&pickup=false";
+      const facebookLink = "https://www.facebook.com/theanchorfishandchipsllc";
+
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              surface: '#f8fdff',
+              'ocean-deep': '#0030b5',
+              'ocean-light': '#e0f2fe',
+              primary: '#006d44',
+              accent: '#0030b5',
+              sand: '#fefae0',
+            },
+            fontFamily: {
+              display: ['Plus Jakarta Sans', 'sans-serif'],
+              sans: ['Manrope', 'sans-serif'],
+              playful: ['Fredoka', 'sans-serif'],
+            },
+            animation: {
+              float: 'float 6s ease-in-out infinite',
+              'float-delayed': 'float 8s ease-in-out infinite 2s',
+              marquee: 'marquee 40s linear infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+                '50%': { transform: 'translateY(-20px) rotate(5deg)' },
+              },
+              marquee: {
+                '0%': { transform: 'translateX(0)' },
+                '100%': { transform: 'translateX(-50%)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,700;0,800;1,700&family=Manrope:wght@400;500;700;800&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <style type="text/tailwindcss">
+      @layer components {
+        .glass {
+          @apply bg-white/90 backdrop-blur-md border-b border-ocean-deep/5;
+        }
+        .sea-mist-shadow {
+          box-shadow: 0 30px 60px -12px rgba(0, 48, 181, 0.12), 0 18px 36px -18px rgba(0, 48, 181, 0.15);
+        }
+        .btn-accent {
+          @apply bg-accent text-white hover:bg-[#002691] transition-all duration-500 shadow-xl shadow-accent/20 hover:-translate-y-0.5 active:translate-y-0;
+        }
+        .btn-gradient {
+          @apply bg-gradient-to-br from-ocean-deep to-[#001f54] text-white hover:shadow-2xl hover:shadow-ocean-deep/30 transition-all duration-500 hover:-translate-y-0.5 active:translate-y-0;
+        }
+        .nav-link {
+          @apply text-[11px] font-extrabold tracking-[0.2em] text-ocean-deep/60 hover:text-accent transition-colors duration-300;
+        }
+        .vertical-text {
+          writing-mode: vertical-rl;
+          text-orientation: mixed;
+        }
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .wave-divider {
+        @apply absolute left-0 w-full leading-[0] z-20;
+      }
+      .wave-divider svg {
+        @apply relative block w-full h-[60px];
+      }
+
+      .marquee-container {
+        display: flex;
+        overflow: hidden;
+        user-select: none;
+        gap: 4rem;
+      }
+      .marquee-content {
+        flex-shrink: 0;
+        display: flex;
+        justify-content: space-around;
+        gap: 4rem;
+        min-width: 100%;
+        animation: marquee 36s linear infinite;
+      }
+      @keyframes marquee {
+        from { transform: translateX(0); }
+        to { transform: translateX(calc(-100% - 4rem)); }
+      }
+
+      .menu-modal-image {
+        touch-action: pinch-zoom;
+      }
+    </style>
+  </head>
+  <body class="antialiased overflow-x-hidden bg-surface text-ocean-deep font-sans">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 glass transition-all duration-500 py-5">
+      <div id="navbar-inner" class="max-w-[1440px] mx-auto px-[5%] md:px-[10%] min-h-[7.5rem] flex items-center justify-between transition-all duration-500">
+        <div class="flex items-center gap-3 group cursor-pointer">
+          <img id="nav-logo" src="logo.png" alt="The Anchor Logo" class="h-32 md:h-36 w-auto transition-all duration-500 group-hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+          <div class="hidden w-20 h-20 bg-ocean-deep rounded-2xl items-center justify-center shadow-lg shadow-ocean-deep/20">
+            <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg>
+          </div>
+        </div>
+
+        <div class="hidden md:flex items-center gap-10">
+          <a href="#home" class="nav-link">HOME</a>
+          <a href="#about" class="nav-link">ABOUT US</a>
+          <a href="#dishes" class="nav-link">POPULAR DISHES</a>
+          <a href="#contact" class="nav-link">CONTACT</a>
+          <a href="https://www.doordash.com/store/the-anchor-fish-and-chips-south-amboy-26204754/28762349/?event_type=autocomplete&pickup=false" target="_blank" class="btn-accent px-8 py-3 rounded-xl text-xs font-extrabold tracking-widest uppercase">ORDER NOW</a>
+        </div>
+
+        <button id="mobile-menu-btn" class="md:hidden text-ocean-deep p-2 hover:bg-ocean-deep/5 rounded-lg transition-colors">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white/95 backdrop-blur-xl p-8 shadow-2xl flex flex-col gap-6 border-t border-ocean-deep/5 animate-in slide-in-from-top duration-300">
+        <a href="#home" class="mobile-link text-lg font-bold text-ocean-deep/80 hover:text-accent">HOME</a>
+        <a href="#about" class="mobile-link text-lg font-bold text-ocean-deep/80 hover:text-accent">ABOUT US</a>
+        <a href="#dishes" class="mobile-link text-lg font-bold text-ocean-deep/80 hover:text-accent">POPULAR DISHES</a>
+        <a href="#contact" class="mobile-link text-lg font-bold text-ocean-deep/80 hover:text-accent">CONTACT</a>
+        <a href="https://www.doordash.com/store/the-anchor-fish-and-chips-south-amboy-26204754/28762349/?event_type=autocomplete&pickup=false" target="_blank" class="btn-accent px-6 py-5 rounded-2xl text-sm font-bold text-center">ORDER NOW</a>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center pt-32 overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img src="hero.jpg" alt="Seafood Platter" class="w-full h-full object-cover opacity-90 scale-105" style="animation: slowZoom 20s infinite alternate;" onerror="this.src='https://images.unsplash.com/photo-1551489186-cf8726f514f8?auto=format&fit=crop&q=80&w=2000'">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-surface/20 to-surface"></div>
+      </div>
+
+      <div class="relative z-10 max-w-[1440px] mx-auto px-[5%] md:px-[10%] w-full">
+        <div class="max-w-4xl">
+          <div class="inline-flex items-center gap-3 px-4 py-1.5 bg-accent/20 text-white font-extrabold text-[10px] uppercase tracking-[0.3em] rounded-full mb-8 border border-white/30 backdrop-blur-sm shadow-[0_2px_10px_rgba(0,0,0,0.2)]">
+            <span class="flex h-2 w-2 relative">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+            </span>
+            Now Docked in Laurence Harbor
+          </div>
+          <h1 class="text-5xl md:text-7xl lg:text-8xl font-display font-bold leading-[1.05] mb-10 text-ocean-deep tracking-tighter">
+            The best Fish & Chips<br>
+            <span class="italic font-black text-accent">in Town.</span>
+          </h1>
+          <div class="flex flex-wrap gap-6">
+            <a href="#dishes" class="btn-gradient px-10 py-5 rounded-2xl font-extrabold text-sm flex items-center gap-3 group">
+              See Popular Dishes
+              <svg class="w-5 h-5 group-hover:translate-y-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+            </a>
+            <a href="https://www.doordash.com/store/the-anchor-fish-and-chips-south-amboy-26204754/28762349/?event_type=autocomplete&pickup=false" target="_blank" class="bg-white/80 backdrop-blur-md text-accent px-10 py-5 rounded-2xl font-extrabold text-sm sea-mist-shadow hover:bg-white transition-all duration-500 border border-accent/10 hover:-translate-y-1">
+              Order Online
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="wave-divider bottom-0">
+        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none" class="fill-ocean-deep">
+          <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" style="transform: rotate(180deg); transform-origin: center;"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-40 bg-ocean-deep relative overflow-hidden text-white">
+      <div id="about-bg" class="absolute inset-0 pointer-events-none"></div>
+
+      <div class="absolute top-20 left-10 opacity-100 animate-float z-10">
+        <img src="element1.png" alt="" class="w-48 h-48 object-contain">
+      </div>
+      <div class="absolute bottom-20 right-10 opacity-100 animate-float-delayed z-10">
+        <img src="element2.png" alt="" class="w-64 h-64 object-contain">
+      </div>
+
+      <div class="max-w-[1440px] mx-auto px-[5%] md:px-[10%] relative z-10">
+        <div class="grid lg:grid-cols-12 gap-20 items-center">
+          <div class="hidden lg:block lg:col-span-1">
+            <h2 class="vertical-text text-7xl font-display font-black text-white/10 tracking-[0.2em] uppercase whitespace-nowrap">ABOUT US</h2>
+          </div>
+
+          <div class="lg:col-span-5 reveal">
+            <div class="grid grid-cols-1 gap-6">
+              <div class="relative">
+                <div class="aspect-[4/3] w-full overflow-hidden rounded-[2rem] shadow-2xl border-4 border-white/20">
+                  <img src="outside.jpg" alt="Restaurant Exterior" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&q=80&w=800'">
+                </div>
+              </div>
+              <div class="relative">
+                <div class="aspect-[4/3] w-full overflow-hidden rounded-[2rem] shadow-2xl border-4 border-white/20">
+                  <img src="inside.jpg" alt="Restaurant Interior" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=800'">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 reveal" style="transition-delay: 0.2s;">
+            <div class="flex items-center gap-4 mb-8">
+              <div class="h-px w-16 bg-accent"></div>
+              <span class="text-[11px] font-extrabold tracking-[0.4em] text-accent uppercase">Our Story</span>
+            </div>
+            <h2 class="text-4xl md:text-6xl mb-10 leading-[1.1] font-display font-bold tracking-tight">
+              A Seaside Escape <br/>Where Quality <br/><span class="text-accent italic font-normal">Meets Comfort.</span>
+            </h2>
+            <div class="space-y-8 text-white/70 text-lg leading-relaxed max-w-xl">
+              <p>
+                Nestled in Laurence Harbor, <span class="font-extrabold text-white border-b-2 border-accent/20">The Anchor Fish & Chips</span> is a cozy eatery where every meal transports you straight to the heart of seaside dining. We specialize in authentic, flaky fish and chips, but our menu is a vibrant mosaic of flavors.
+              </p>
+              <p>
+                Whether you're here for a traditional favorite or exploring our diverse seafood tacos, our welcoming staff ensures every visit feels like home. Grab a hearty meal and take a scenic stroll down the jetty to catch the sunset.
+              </p>
+              <a href="https://www.facebook.com/theanchorfishandchipsllc" target="_blank" class="inline-flex items-center gap-3 px-6 py-3 bg-white/10 text-white rounded-full font-bold text-sm hover:bg-white/20 transition-colors">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                Follow our journey on Facebook
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wave-divider bottom-0">
+        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none" class="fill-surface">
+          <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" style="transform: rotate(180deg); transform-origin: center;"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Popular Dishes -->
+    <section id="dishes" class="py-40 bg-surface relative overflow-hidden">
+      <div id="dishes-bg" class="absolute inset-0 pointer-events-none"></div>
+
+      <div class="absolute top-40 left-10 opacity-100 -rotate-12 animate-float z-10">
+        <img src="element1.png" alt="" class="w-32 h-32 object-contain">
+      </div>
+      <div class="absolute bottom-40 right-10 opacity-100 rotate-12 animate-float-delayed z-10">
+        <img src="element2.png" alt="" class="w-40 h-40 object-contain">
+      </div>
+
+      <div class="max-w-[1440px] mx-auto px-[5%] md:px-[10%]">
+        <div class="flex flex-col items-center text-center mb-24 reveal">
+          <div class="flex items-center gap-8 mb-4">
+            <div class="opacity-100 hidden md:block">
+              <img src="element3.png" alt="" class="w-16 h-16 object-contain">
+            </div>
+            <h2 class="text-6xl md:text-9xl font-playful font-bold text-accent tracking-tight uppercase">PRODUCTS</h2>
+            <div class="opacity-100 hidden md:block">
+              <img src="element3.png" alt="" class="w-16 h-16 object-contain">
+            </div>
+          </div>
+          <div class="h-1.5 w-32 bg-accent rounded-full mb-8"></div>
+          <p class="text-xl text-ocean-deep/60 leading-relaxed max-w-2xl">From the classic Atlantic Cod to our jumbo fried shrimp, every plate is crafted to perfection.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-12">
+          <div class="reveal bg-white rounded-[3rem] p-8 sea-mist-shadow group hover:-translate-y-4 transition-all duration-700" style="transition-delay: 0.1s;">
+            <div class="aspect-square rounded-full overflow-hidden mb-10 border-8 border-ocean-light relative">
+              <img src="fishandchips.jpg" alt="Signature Fish & Chips" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1579208575657-c595a05383b7?auto=format&fit=crop&q=80&w=800'">
+            </div>
+            <div class="text-center">
+              <h3 class="text-3xl mb-4 font-playful font-bold tracking-tight">Signature Fish & Chips</h3>
+              <p class="text-ocean-deep/60 leading-relaxed mb-10">Light, flaky North Atlantic Cod in our secret recipe crispy golden batter.</p>
+              <a href="https://www.doordash.com/store/the-anchor-fish-and-chips-south-amboy-26204754/28762349/?event_type=autocomplete&pickup=false" target="_blank" class="w-full py-5 bg-ocean-light rounded-full text-center font-extrabold text-xs tracking-widest uppercase hover:bg-accent hover:text-white transition-all duration-500 block">Order Now</a>
+            </div>
+          </div>
+
+          <div class="reveal bg-white rounded-[3rem] p-8 sea-mist-shadow group hover:-translate-y-4 transition-all duration-700" style="transition-delay: 0.2s;">
+            <div class="aspect-square rounded-full overflow-hidden mb-10 border-8 border-ocean-light">
+              <img src="lobsterroll.jpg" alt="Lobster Roll" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1533682805518-48d1f5b8cd3a?auto=format&fit=crop&q=80&w=800'">
+            </div>
+            <div class="text-center">
+              <h3 class="text-3xl mb-4 font-playful font-bold tracking-tight">Lobster Roll</h3>
+              <p class="text-ocean-deep/60 leading-relaxed mb-10">Fresh Maine lobster meat tossed in light mayo on a toasted buttery brioche roll.</p>
+              <a href="https://www.doordash.com/store/the-anchor-fish-and-chips-south-amboy-26204754/28762349/?event_type=autocomplete&pickup=false" target="_blank" class="w-full py-5 bg-ocean-light rounded-full text-center font-extrabold text-xs tracking-widest uppercase hover:bg-accent hover:text-white transition-all duration-500 block">Order Now</a>
+            </div>
+          </div>
+
+          <div class="reveal bg-white rounded-[3rem] p-8 sea-mist-shadow group hover:-translate-y-4 transition-all duration-700" style="transition-delay: 0.3s;">
+            <div class="aspect-square rounded-full overflow-hidden mb-10 border-8 border-ocean-light">
+              <img src="biria.jpg" alt="Biria Tacos" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1512838243191-e81e8f66f1fd?auto=format&fit=crop&q=80&w=800'">
+            </div>
+            <div class="text-center">
+              <h3 class="text-3xl mb-4 font-playful font-bold tracking-tight">Biria Tacos</h3>
+              <p class="text-ocean-deep/60 leading-relaxed mb-10">Slow-cooked tender beef with melted cheese, onions, and cilantro, served with consommé.</p>
+              <a href="https://www.doordash.com/store/the-anchor-fish-and-chips-south-amboy-26204754/28762349/?event_type=autocomplete&pickup=false" target="_blank" class="w-full py-5 bg-ocean-light rounded-full text-center font-extrabold text-xs tracking-widest uppercase hover:bg-accent hover:text-white transition-all duration-500 block">Order Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-24 text-center reveal">
+          <a href="#" id="view-menu-btn" class="inline-flex items-center gap-4 px-12 py-6 bg-accent text-white rounded-full font-bold text-lg hover:shadow-2xl hover:shadow-accent/30 transition-all group">
+            View Full Menu
+            <svg class="w-6 h-6 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-40 bg-ocean-light relative overflow-hidden">
+      <div class="max-w-[1440px] mx-auto px-[5%] md:px-[10%]">
+        <div class="grid lg:grid-cols-2 gap-32 items-center">
+          <div class="reveal">
+            <h2 class="text-4xl md:text-6xl mb-8 font-display font-bold tracking-tight leading-[1.1]">Drop Your <br><span class="text-accent italic font-normal">Anchor Here.</span></h2>
+            <p class="text-xl text-ocean-deep/60 mb-16 max-w-md leading-relaxed">We're located in the heart of Laurence Harbor. Come say hi or give us a call for pickup!</p>
+
+            <div class="space-y-12">
+              <div class="flex gap-8 group">
+                <div class="w-16 h-16 rounded-3xl bg-white flex items-center justify-center text-accent flex-shrink-0 transition-all duration-500 group-hover:bg-accent group-hover:text-white shadow-lg">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                </div>
+                <div>
+                  <div class="text-xs font-extrabold uppercase tracking-[0.3em] text-ocean-deep/40 mb-2">Find Us</div>
+                  <div class="text-xl font-bold">715 Laurence Pkwy, Laurence Harbor, NJ 08879</div>
+                </div>
+              </div>
+
+              <div class="flex gap-8 group">
+                <div class="w-16 h-16 rounded-3xl bg-white flex items-center justify-center text-accent flex-shrink-0 transition-all duration-500 group-hover:bg-accent group-hover:text-white shadow-lg">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                </div>
+                <div>
+                  <div class="text-xs font-extrabold uppercase tracking-[0.3em] text-ocean-deep/40 mb-2">Call Us</div>
+                  <div class="text-xl font-bold">+1 732-696-8059</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative reveal" style="transition-delay: 0.3s;">
+            <div class="aspect-square rounded-[3rem] overflow-hidden sea-mist-shadow border-[12px] border-white relative group">
+              <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3034.332303251433!2d-74.2483836234375!3d40.4568339714328!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c3cb0f8f8f8f8f%3A0x8f8f8f8f8f8f8f8f!2s715%20Laurence%20Pkwy%2C%20Laurence%20Harbor%2C%20NJ%2008879!5e0!3m2!1sen!2sus!4v1713096000000!5m2!1sen!2sus" 
+                width="100%" 
+                height="100%" 
+                style="border:0; filter: grayscale(0.2) contrast(1.1);" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Marquee -->
+    <section class="py-8 bg-white text-ocean-deep overflow-hidden relative border-y border-ocean-deep/10">
+      <div class="marquee-container">
+        <div class="marquee-content">
+          <span class="text-lg md:text-xl font-display italic font-bold opacity-95">“The best fish and chips in the area! Always fresh.” <span class="text-primary not-italic">- David R.</span></span>
+          <span class="text-lg md:text-xl font-display italic font-bold opacity-95">“Lobster roll was packed with meat and delicious.” <span class="text-primary not-italic">- Sarah M.</span></span>
+          <span class="text-lg md:text-xl font-display italic font-bold opacity-95">“Friendly service and the Biria tacos are a must-try!” <span class="text-primary not-italic">- Jason K.</span></span>
+          <span class="text-lg md:text-xl font-display italic font-bold opacity-95">“Hidden gem in Laurence Harbor. 5 stars!” <span class="text-primary not-italic">- Emily W.</span></span>
+        </div>
+        <div class="marquee-content">
+          <span class="text-lg md:text-xl font-display italic font-bold opacity-95">“The best fish and chips in the area! Always fresh.” <span class="text-primary not-italic">- David R.</span></span>
+          <span class="text-lg md:text-xl font-display italic font-bold opacity-95">“Lobster roll was packed with meat and delicious.” <span class="text-primary not-italic">- Sarah M.</span></span>
+          <span class="text-lg md:text-xl font-display italic font-bold opacity-95">“Friendly service and the Biria tacos are a must-try!” <span class="text-primary not-italic">- Jason K.</span></span>
+          <span class="text-lg md:text-xl font-display italic font-bold opacity-95">“Hidden gem in Laurence Harbor. 5 stars!” <span class="text-primary not-italic">- Emily W.</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 bg-ocean-deep text-white relative overflow-hidden">
+      <div id="footer-bg" class="absolute inset-0 pointer-events-none"></div>
+
+      <div class="wave-divider top-0">
+        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none" class="fill-ocean-deep">
+          <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+        </svg>
+      </div>
+
+      <div class="max-w-[1440px] mx-auto px-[5%] md:px-[10%] text-center relative z-10 pt-8">
+        <div class="flex items-center justify-center mx-auto mb-5">
+          <img src="logofooter.png" alt="The Anchor Footer Logo" class="w-32 md:w-40 h-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          <svg class="hidden w-16 h-16 text-ocean-deep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg>
+        </div>
+
+        <h2 class="text-3xl md:text-4xl font-display font-bold mb-6 tracking-tight">The Anchor Fish & Chips</h2>
+
+        <div class="flex flex-wrap justify-center gap-x-10 gap-y-3 text-[11px] font-extrabold tracking-[0.18em] uppercase text-white/50 mb-8">
+          <a href="#" class="hover:text-white transition-colors">715 Laurence Pkwy, Laurence Harbor, NJ 08879</a>
+          <a href="#" class="hover:text-white transition-colors">+1 732-696-8059</a>
+          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+        </div>
+
+        <div class="pt-8 border-t border-white/5 text-[10px] font-extrabold uppercase tracking-[0.32em] text-white/30">
+          © 2021-2026 The Anchor Fish & Chips. All Rights Reserved.
+          <div class="mt-4">
+            Made with love by <a href="https://ctrlswipe.com" target="_blank" class="text-white font-black hover:underline decoration-2 underline-offset-4">CTRL Swipe</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Menu Modal -->
+    <div id="menu-modal" class="fixed inset-0 z-[100] hidden">
+      <div class="absolute inset-0 bg-ocean-deep/95 backdrop-blur-2xl"></div>
+
+      <div class="absolute top-0 w-full z-10 flex justify-between items-center px-8 py-6">
+        <h3 class="text-white font-display font-bold text-xl tracking-tight uppercase">Full Menu</h3>
+        <button id="close-menu" class="w-12 h-12 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20 transition-all">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <div class="absolute inset-0 flex items-center justify-center p-4 md:p-12 overflow-auto">
+        <div class="max-w-7xl w-full flex flex-col md:flex-row gap-4 md:gap-0 bg-white rounded-[2rem] overflow-hidden sea-mist-shadow transform transition-transform duration-500 scale-95 opacity-0" id="menu-container">
+          <div class="flex-1 overflow-hidden group">
+            <img src="menu1.jpg" alt="Menu Page 1" class="menu-modal-image w-full h-auto object-contain" onerror="this.src='https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=800'">
+          </div>
+          <div class="w-px bg-ocean-deep/10 hidden md:block"></div>
+          <div class="flex-1 overflow-hidden group">
+            <img src="menu2.jpg" alt="Menu Page 2" class="menu-modal-image w-full h-auto object-contain" onerror="this.src='https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=800'">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const navbar = document.getElementById('navbar');
+        const navbarInner = document.getElementById('navbar-inner');
+        const navLogo = document.getElementById('nav-logo');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const reveals = document.querySelectorAll('.reveal');
+
+        const menuModal = document.getElementById('menu-modal');
+        const menuContainer = document.getElementById('menu-container');
+        const closeMenuBtn = document.getElementById('close-menu');
+        const viewMenuBtn = document.getElementById('view-menu-btn');
+
+        viewMenuBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          menuModal.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+          setTimeout(() => {
+            menuContainer.classList.remove('scale-95', 'opacity-0');
+            menuContainer.classList.add('scale-100', 'opacity-100');
+          }, 10);
+        });
+
+        const closeMenu = () => {
+          menuContainer.classList.add('scale-95', 'opacity-0');
+          menuContainer.classList.remove('scale-100', 'opacity-100');
+          setTimeout(() => {
+            menuModal.classList.add('hidden');
+            document.body.style.overflow = '';
+          }, 300);
+        };
+
+        closeMenuBtn.addEventListener('click', closeMenu);
+        menuModal.addEventListener('click', (e) => {
+          if (e.target === menuModal || e.target.parentElement === menuModal) closeMenu();
+        });
+
+        const updateNavbar = () => {
+          if (window.scrollY > 40) {
+            navbar.classList.add('py-2', 'shadow-2xl', 'bg-white/95');
+            navbar.classList.remove('py-5', 'bg-white/90');
+            navbarInner.classList.add('min-h-[5rem]');
+            navbarInner.classList.remove('min-h-[7.5rem]');
+            navLogo.classList.add('h-16', 'md:h-20');
+            navLogo.classList.remove('h-32', 'md:h-36');
+          } else {
+            navbar.classList.add('py-5', 'bg-white/90');
+            navbar.classList.remove('py-2', 'shadow-2xl', 'bg-white/95');
+            navbarInner.classList.add('min-h-[7.5rem]');
+            navbarInner.classList.remove('min-h-[5rem]');
+            navLogo.classList.add('h-32', 'md:h-36');
+            navLogo.classList.remove('h-16', 'md:h-20');
+          }
+        };
+
+        window.addEventListener('scroll', () => {
+          updateNavbar();
+
+          reveals.forEach(reveal => {
+            const windowHeight = window.innerHeight;
+            const revealTop = reveal.getBoundingClientRect().top;
+            const revealPoint = 150;
+            if (revealTop < windowHeight - revealPoint) {
+              reveal.classList.add('active');
+            }
+          });
+        });
+
+        updateNavbar();
+
+        setTimeout(() => {
+          reveals.forEach(reveal => {
+            const windowHeight = window.innerHeight;
+            const revealTop = reveal.getBoundingClientRect().top;
+            if (revealTop < windowHeight) {
+              reveal.classList.add('active');
+            }
+          });
+        }, 100);
+
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+          });
+        });
+
+        const bgSections = ['about-bg', 'dishes-bg', 'footer-bg'];
+        bgSections.forEach(id => {
+          const container = document.getElementById(id);
+          if (!container) return;
+          for (let i = 0; i < 10; i++) {
+            const el = document.createElement('img');
+            const type = Math.random() > 0.3 ? (Math.random() > 0.5 ? 'element1.png' : 'element2.png') : 'element3.png';
+            el.src = type;
+            el.className = `absolute pointer-events-none animate-float opacity-100 object-contain z-0`;
+            const size = Math.floor(Math.random() * 80) + 40;
+            el.style.width = `${size}px`;
+            el.style.height = `${size}px`;
+            el.style.top = `${Math.random() * 90}%`;
+            el.style.left = `${Math.random() * 90}%`;
+            el.style.animationDelay = `${Math.random() * 5}s`;
+            el.style.animationDuration = `${Math.random() * 4 + 4}s`;
+            el.style.transform = `rotate(${Math.random() * 360}deg)`;
+            container.appendChild(el);
+          }
+        });
+      });
+    </script>
+    <style>
+      @keyframes slowZoom {
+        from { transform: scale(1.05); }
+        to { transform: scale(1.15); }
+      }
+    </style>
+  </body>
+</html>
