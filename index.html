@@ -7,7 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       const orderLink = "https://www.doordash.com/store/the-anchor-fish-and-chips-south-amboy-26204754/28762349/?event_type=autocomplete&pickup=false";
-      const facebookLink = "https://www.facebook.com/theanchorfishandchipsllc";
+      const facebookLink = "https://www.facebook.com/theanchorfishandchipsllc
 
       tailwind.config = {
         theme: {
@@ -105,7 +105,40 @@
       }
 
       .menu-modal-image {
-        touch-action: pinch-zoom;
+        display: block;
+        max-width: 100%;
+        height: auto;
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+
+      .menu-image-pane {
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x pan-y pinch-zoom;
+        background: #fff;
+      }
+
+      .menu-mobile-hint {
+        display: none;
+      }
+
+      @media (max-width: 767px) {
+        .menu-mobile-hint {
+          display: block;
+        }
+
+        .menu-image-pane {
+          overflow: auto;
+          touch-action: pan-x pan-y pinch-zoom;
+        }
+
+        .menu-modal-image {
+          width: 1200px;
+          max-width: none;
+          min-width: 1200px;
+          height: auto;
+        }
       }
     </style>
   </head>
@@ -133,7 +166,6 @@
         </button>
       </div>
 
-      <!-- Mobile Menu -->
       <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white/95 backdrop-blur-xl p-8 shadow-2xl flex flex-col gap-6 border-t border-ocean-deep/5 animate-in slide-in-from-top duration-300">
         <a href="#home" class="mobile-link text-lg font-bold text-ocean-deep/80 hover:text-accent">HOME</a>
         <a href="#about" class="mobile-link text-lg font-bold text-ocean-deep/80 hover:text-accent">ABOUT US</a>
@@ -187,10 +219,10 @@
       <div id="about-bg" class="absolute inset-0 pointer-events-none"></div>
 
       <div class="absolute top-20 left-10 opacity-100 animate-float z-10">
-        <img src="element1.png" alt="" class="w-48 h-48 object-contain">
+        <img src="element1.png" alt="" class="w-40 h-40 object-contain">
       </div>
-      <div class="absolute bottom-20 right-10 opacity-100 animate-float-delayed z-10">
-        <img src="element2.png" alt="" class="w-64 h-64 object-contain">
+      <div class="absolute bottom-16 right-8 opacity-100 animate-float-delayed z-10">
+        <img src="element2.png" alt="" class="w-44 h-44 object-contain">
       </div>
 
       <div class="max-w-[1440px] mx-auto px-[5%] md:px-[10%] relative z-10">
@@ -220,7 +252,7 @@
               <span class="text-[11px] font-extrabold tracking-[0.4em] text-accent uppercase">Our Story</span>
             </div>
             <h2 class="text-4xl md:text-6xl mb-10 leading-[1.1] font-display font-bold tracking-tight">
-              A Seaside Escape <br/>Where Quality <br/><span class="text-accent italic font-normal">Meets Comfort.</span>
+              A Seaside Escape <br>Where Quality <br><span class="text-accent italic font-normal">Meets Comfort.</span>
             </h2>
             <div class="space-y-8 text-white/70 text-lg leading-relaxed max-w-xl">
               <p>
@@ -249,11 +281,11 @@
     <section id="dishes" class="py-40 bg-surface relative overflow-hidden">
       <div id="dishes-bg" class="absolute inset-0 pointer-events-none"></div>
 
-      <div class="absolute top-40 left-10 opacity-100 -rotate-12 animate-float z-10">
-        <img src="element1.png" alt="" class="w-32 h-32 object-contain">
+      <div class="absolute top-32 left-6 opacity-100 -rotate-12 animate-float z-10">
+        <img src="element1.png" alt="" class="w-24 h-24 md:w-28 md:h-28 object-contain">
       </div>
-      <div class="absolute bottom-40 right-10 opacity-100 rotate-12 animate-float-delayed z-10">
-        <img src="element2.png" alt="" class="w-40 h-40 object-contain">
+      <div class="absolute bottom-28 right-6 opacity-100 rotate-12 animate-float-delayed z-10">
+        <img src="element3.png" alt="" class="w-20 h-20 md:w-24 md:h-24 object-contain">
       </div>
 
       <div class="max-w-[1440px] mx-auto px-[5%] md:px-[10%]">
@@ -418,21 +450,25 @@
     <div id="menu-modal" class="fixed inset-0 z-[100] hidden">
       <div class="absolute inset-0 bg-ocean-deep/95 backdrop-blur-2xl"></div>
 
-      <div class="absolute top-0 w-full z-10 flex justify-between items-center px-8 py-6">
-        <h3 class="text-white font-display font-bold text-xl tracking-tight uppercase">Full Menu</h3>
+      <div class="absolute top-0 w-full z-10 flex justify-end items-center px-5 md:px-8 py-5 md:py-6">
+        <h3 class="hidden md:block absolute left-1/2 -translate-x-1/2 text-white font-display font-bold text-xl tracking-tight uppercase">Full Menu</h3>
         <button id="close-menu" class="w-12 h-12 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20 transition-all">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
 
-      <div class="absolute inset-0 flex items-center justify-center p-4 md:p-12 overflow-auto">
+      <div class="menu-mobile-hint absolute top-16 left-1/2 -translate-x-1/2 z-10 text-white/75 text-[11px] font-bold tracking-[0.18em] uppercase text-center px-4">
+        Pinch and drag to explore menu
+      </div>
+
+      <div class="absolute inset-0 flex items-center justify-center p-3 md:p-12 overflow-auto">
         <div class="max-w-7xl w-full flex flex-col md:flex-row gap-4 md:gap-0 bg-white rounded-[2rem] overflow-hidden sea-mist-shadow transform transition-transform duration-500 scale-95 opacity-0" id="menu-container">
-          <div class="flex-1 overflow-hidden group">
-            <img src="menu1.jpg" alt="Menu Page 1" class="menu-modal-image w-full h-auto object-contain" onerror="this.src='https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=800'">
+          <div class="menu-image-pane flex-1">
+            <img src="menu1.jpg" alt="Menu Page 1" class="menu-modal-image" onerror="this.src='https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=800'">
           </div>
-          <div class="w-px bg-ocean-deep/10 hidden md:block"></div>
-          <div class="flex-1 overflow-hidden group">
-            <img src="menu2.jpg" alt="Menu Page 2" class="menu-modal-image w-full h-auto object-contain" onerror="this.src='https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=800'">
+          <div class="w-full h-px md:w-px md:h-auto bg-ocean-deep/10"></div>
+          <div class="menu-image-pane flex-1">
+            <img src="menu2.jpg" alt="Menu Page 2" class="menu-modal-image" onerror="this.src='https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=800'">
           </div>
         </div>
       </div>
@@ -530,25 +566,38 @@
           });
         });
 
-        const bgSections = ['about-bg', 'dishes-bg', 'footer-bg'];
-        bgSections.forEach(id => {
+        const backgroundConfigs = {
+          'about-bg': [
+            { src: 'element3.png', top: '10%', left: '78%', size: 70, rotate: -8, delay: 0, duration: 6 },
+            { src: 'element1.png', top: '72%', left: '12%', size: 64, rotate: 12, delay: 1.2, duration: 7 }
+          ],
+          'dishes-bg': [
+            { src: 'element2.png', top: '16%', left: '84%', size: 62, rotate: -10, delay: 0.8, duration: 6.5 },
+            { src: 'element3.png', top: '78%', left: '14%', size: 56, rotate: 10, delay: 1.4, duration: 7.2 }
+          ],
+          'footer-bg': [
+            { src: 'element1.png', top: '24%', left: '10%', size: 52, rotate: -6, delay: 0.4, duration: 6.6 },
+            { src: 'element2.png', top: '58%', left: '86%', size: 58, rotate: 9, delay: 1.1, duration: 7.4 }
+          ]
+        };
+
+        Object.entries(backgroundConfigs).forEach(([id, items]) => {
           const container = document.getElementById(id);
           if (!container) return;
-          for (let i = 0; i < 10; i++) {
+
+          items.forEach(item => {
             const el = document.createElement('img');
-            const type = Math.random() > 0.3 ? (Math.random() > 0.5 ? 'element1.png' : 'element2.png') : 'element3.png';
-            el.src = type;
-            el.className = `absolute pointer-events-none animate-float opacity-100 object-contain z-0`;
-            const size = Math.floor(Math.random() * 80) + 40;
-            el.style.width = `${size}px`;
-            el.style.height = `${size}px`;
-            el.style.top = `${Math.random() * 90}%`;
-            el.style.left = `${Math.random() * 90}%`;
-            el.style.animationDelay = `${Math.random() * 5}s`;
-            el.style.animationDuration = `${Math.random() * 4 + 4}s`;
-            el.style.transform = `rotate(${Math.random() * 360}deg)`;
+            el.src = item.src;
+            el.className = 'absolute pointer-events-none animate-float opacity-100 object-contain z-0';
+            el.style.width = `${item.size}px`;
+            el.style.height = `${item.size}px`;
+            el.style.top = item.top;
+            el.style.left = item.left;
+            el.style.animationDelay = `${item.delay}s`;
+            el.style.animationDuration = `${item.duration}s`;
+            el.style.transform = `rotate(${item.rotate}deg)`;
             container.appendChild(el);
-          }
+          });
         });
       });
     </script>
